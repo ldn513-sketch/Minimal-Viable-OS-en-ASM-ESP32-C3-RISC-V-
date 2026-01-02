@@ -1,0 +1,74 @@
+#################################################################################
+# ESP32-C3 Minimal OS - Default SDK Configuration
+#
+# Ces paramètres sont appliqués lors du premier build.
+# Ils configurent le système pour un OS bare-metal minimal.
+#################################################################################
+
+#################################################################################
+# Target configuration
+#################################################################################
+CONFIG_IDF_TARGET="esp32c3"
+
+#################################################################################
+# Bootloader configuration
+# On garde le bootloader ESP-IDF pour le moment car il initialise
+# la flash et les clocks correctement.
+#################################################################################
+CONFIG_BOOTLOADER_LOG_LEVEL_NONE=y
+CONFIG_BOOTLOADER_SKIP_VALIDATE_IN_DEEP_SLEEP=y
+
+#################################################################################
+# Application configuration
+#################################################################################
+# Réduire la taille du stack main (on gère notre propre stack)
+CONFIG_ESP_MAIN_TASK_STACK_SIZE=2048
+
+# Désactiver le watchdog task (on gère nous-mêmes)
+CONFIG_ESP_TASK_WDT=n
+
+#################################################################################
+# Optimisation
+#################################################################################
+CONFIG_COMPILER_OPTIMIZATION_PERF=y
+
+# Désactiver les assertions en production
+# CONFIG_COMPILER_OPTIMIZATION_ASSERTIONS_SILENT=y
+
+#################################################################################
+# Mémoire
+#################################################################################
+# Désactiver la protection de la pile (réduit l'overhead)
+CONFIG_COMPILER_STACK_CHECK_MODE_NONE=y
+
+#################################################################################
+# Console/UART
+#################################################################################
+# On gère notre propre UART
+CONFIG_ESP_CONSOLE_UART_DEFAULT=y
+CONFIG_ESP_CONSOLE_UART_BAUDRATE=115200
+
+#################################################################################
+# FreeRTOS - Désactivé (on a notre propre scheduler)
+#################################################################################
+# Note: Difficile de désactiver complètement FreeRTOS dans ESP-IDF
+# Pour un vrai bare-metal, il faudrait modifier les composants ESP-IDF
+# ou utiliser un build complètement custom.
+
+# Réduire le tick rate pour réduire l'overhead
+CONFIG_FREERTOS_HZ=100
+
+# Désactiver les statistiques de runtime
+CONFIG_FREERTOS_GENERATE_RUN_TIME_STATS=n
+
+#################################################################################
+# Logs - Désactiver pour réduire la taille
+#################################################################################
+CONFIG_LOG_DEFAULT_LEVEL_NONE=y
+CONFIG_LOG_MAXIMUM_LEVEL_NONE=y
+
+#################################################################################
+# Composants optionnels - Désactiver ce qui n'est pas nécessaire
+#################################################################################
+CONFIG_ESP_WIFI_ENABLED=n
+CONFIG_BT_ENABLED=n

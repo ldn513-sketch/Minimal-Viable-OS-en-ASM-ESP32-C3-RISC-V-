@@ -1,0 +1,22 @@
+# Build outputs
+build/
+*.o
+*.elf
+*.bin
+*.map
+*.lst
+
+# ESP-IDF
+sdkconfig
+sdkconfig.old
+managed_components/
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*~
+
+# OS files
+.DS_Store
+Thumbs.db
